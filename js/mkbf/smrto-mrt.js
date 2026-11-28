@@ -1,36 +1,3 @@
-const darkThemeOptions = {
-    scales: {
-        x: {
-            ticks: {
-                color: '#ffffff' // X-axis labels color
-            },
-            grid: {
-                color: '#444444' // X-axis grid lines color
-            }
-        },
-        y: {
-            ticks: {
-                color: '#ffffff' // Y-axis labels color
-            },
-            grid: {
-                color: '#444444' // Y-axis grid lines color
-            }
-        }
-    },
-    plugins: {
-        legend: {
-            labels: {
-                color: '#ffffff' // Legend labels color
-            }
-        },
-        tooltip: {
-            backgroundColor: '#333333', // Tooltip background color
-            titleColor: '#ffffff', // Tooltip title color
-            bodyColor: '#ffffff' // Tooltip body color
-        }
-    }
-};
-
 const smrtMRT = document.getElementById('mkbf-smrt-mrt').getContext('2d');
 const chartOptions = {
     responsive: true,
@@ -50,58 +17,13 @@ const chartOptions = {
 const linesmrt = new Chart(smrtMRT, {
     type: 'line', // or 'bar', 'pie', etc.
     data: {
-        labels: ["2020", "2021", "2022", "2023", "2024"],
+        labels: ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "Bef 27 Sep 2026", "Aft 27 Sep 2026"],
         datasets: [{
-            label: "HBL",
-            data: [1082000, 2045000, 3075000, 3675000, 4951000],
-            borderColor: 'rgb(255, 187, 0)',
+            label: "CML",
+            data: [0, 1000000, 3075000, 3875000, 7551000, 84440000, 100000000, 0, 150000000, 202100000, 207200000, 212460000, 124466000, 123344550, 0],
+            borderColor: 'rgb(85, 85, 85)',
             fill: true,
             backgroundColor: 'rgba(207, 61, 61,0.05)',
-            borderWidth: 3
-        },
-
-        {
-            label: "CGL",
-            data: [3363000, 2027000, 3020000, 3200000, 4450000],
-            borderColor: 'rgb(0, 154, 68)',
-            fill: true,
-            backgroundColor: 'rgba(0, 154, 68,0.05)',
-            borderWidth: 3
-        },
-
-        {
-            label: "AEL",
-            data: [2365000, 3420000, 3802000, 3721000, 4750000],
-            borderColor: 'rgb(39, 39, 157)',
-            fill: true,
-            backgroundColor: 'rgba(39, 39, 157,0.05)',
-            borderWidth: 3
-        },
-
-        {
-            label: "NWL",
-            data: [1733000, 1826000, 1840000, 1209000, 3210000],
-            borderColor: 'rgb(14, 103, 44)',
-            fill: true,
-            backgroundColor: 'rgba(14, 103, 44,0.05)',
-            borderWidth: 3
-        },
-
-        // {
-        //     label: "WTL",
-        //     data: [,,,,4503000],
-        //     borderColor: 'rgb(33, 116, 217)',
-        //     fill: true,
-        //     backgroundColor: 'rgba(14, 103, 44,0.05)',
-        //     borderWidth: 3
-        // },
-
-        {
-            label: "YSLRT",
-            data: [1131000, 2224000, 2452000, 2482000, 4530000],
-            borderColor: 'rgb(112, 133, 115)',
-            fill: true,
-            backgroundColor: 'rgba(112, 133, 115,0.05)',
             borderWidth: 3
         }]//
 
@@ -150,22 +72,3 @@ function updateChartOptions(chart, isDarkMode) {
     };
     chart.update();
 }
-
-// Check localStorage for dark mode preference
-if (localStorage.getItem('dark-mode') === 'enabled') {
-    document.body.classList.add('dark-mode');
-    updateChartOptions(linesmrt, true);
-}
-
-const toggleButton = document.getElementById('dark-mode-toggle');
-toggleButton.addEventListener('click', () => {
-    document.body.classList.toggle('dark-mode');
-    const isDarkMode = document.body.classList.contains('dark-mode');
-    updateChartOptions(linesmrt, isDarkMode);
-    // Save the preference in localStorage
-    if (isDarkMode) {
-        localStorage.setItem('dark-mode', 'enabled');
-    } else {
-        localStorage.setItem('dark-mode', 'disabled');
-    }
-});
